@@ -18,8 +18,7 @@ jobs:
         env:
           TUYA_CLIENT_ID: ${{ secrets.TUYA_CLIENT_ID }}
           TUYA_CLIENT_SECRET: ${{ secrets.TUYA_CLIENT_SECRET }}
-          TUYA_DEVICE_IDS: ${{ secrets.TUYA_DEVICE_IDS }}
+          TUYA_DEVICES: ${{ secrets.TUYA_DEVICES }}
           DROPBOX_APP_KEY: ${{ secrets.DROPBOX_APP_KEY }}
           DROPBOX_APP_SECRET: ${{ secrets.DROPBOX_APP_SECRET }}
           DROPBOX_REFRESH_TOKEN: ${{ secrets.DROPBOX_REFRESH_TOKEN }}
-
