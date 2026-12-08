@@ -8,7 +8,7 @@ import dropbox
 from tuya_connector import TuyaOpenAPI
 
 # Konfiguration
-ENDPOINT = "https://tuyaeu.com"  # Zentraleuropa
+ENDPOINT = "https://openapi.tuyaeu.com"  # Zentraleuropa
 FILE_PATH = "/thermometer_daten.csv"
 
 # 1. Geräte-Liste aus Secret laden
