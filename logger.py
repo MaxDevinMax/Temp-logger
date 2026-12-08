@@ -53,7 +53,7 @@ for raum, device_id in devices.items():
     temp_raw = status.get("va_temperature") or status.get("temp_current")
     hum_raw = status.get("va_humidity") or status.get("humidity_value")
 
-    temp = temp_raw / 10.0 if temp_raw is not None else ""
+    temp = temp_raw if temp_raw is not None else ""
     hum = hum_raw / 10.0 if hum_raw is not None and hum_raw > 100 else (hum_raw if hum_raw is not None else "")
 
     temp_str = str(temp).replace(".", ",")
