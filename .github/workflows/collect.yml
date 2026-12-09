@@ -2,8 +2,8 @@ name: Thermometer Daten sammeln
 
 on:
   schedule:
-    - cron: '*/30 * * * *'  # Alle 30 Minuten
-  workflow_dispatch:         # Ermöglicht manuellen Test-Start
+    - cron: '7,22,37,52 * * * *'  # Alle 15 Minuten zu krummen Zeiten
+  workflow_dispatch:
 
 jobs:
   log-data:
