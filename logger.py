@@ -44,7 +44,10 @@ writer = csv.writer(output, delimiter=";")
 
 try:
     _, res = dbx.files_download(FILE_PATH)
-    existing_content = res.content.decode("utf-8-sig")
+    try:
+        existing_content = res.content.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        existing_content = res.content.decode("cp1252")
     output.write(existing_content)
 except dropbox.exceptions.ApiError:
     writer.writerow([
@@ -55,7 +58,6 @@ except dropbox.exceptions.ApiError:
         "Luftfeuchtigkeit_Prozent",
         "Wassergehalt_g_m3"
     ])
-
 # Zeitstempel für diesen Durchlauf festlegen
 now = datetime.now(ZoneInfo("Europe/Berlin"))
 datum_str = now.strftime("%d.%m.%Y")
