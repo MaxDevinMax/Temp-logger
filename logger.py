@@ -9,7 +9,7 @@ import dropbox
 from tuya_connector import TuyaOpenAPI
 
 # Konfiguration
-ENDPOINT = "https://tuyaeu.com"  # Zentraleuropa
+ENDPOINT = "https://openapi.tuyaeu.com"  # Zentraleuropa
 FILE_PATH = "/thermometer_daten.csv"
 
 def berechne_wassergehalt(temp_c, rel_hum):
