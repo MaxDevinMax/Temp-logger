@@ -12,6 +12,26 @@ from tuya_connector import TuyaOpenAPI
 ENDPOINT = "https://openapi.tuyaeu.com"  # Zentraleuropa
 FILE_PATH = "/thermometer_daten.csv"
 
+# Kalibrierungs-Offsets: (Temperatur_Offset, Luftfeuchtigkeit_Offset)
+# Gemittelt aus beiden Messreihen (Referenz: 21,5 °C Glasthermometer & ~43,1 % Sensor-Mittelwert)
+OFFSETS = {
+    "Flur OG": (0.5, 1.07),
+    "HWR": (0.5, 1.07),
+    "Werkstatt": (1.0, 1.07),
+    "Gartenhütte": (0.5, 0.07),
+    "Büro": (0.5, -0.43),
+    "Großes Gästezimmer": (0.5, 0.07),
+    "Kinder WC": (0.5, -0.43),
+    "Somar": (0.5, -1.93),
+    "Mona Büro": (1.0, 1.07),
+    "Gästezimmer": (0.5, -0.93),
+    "Schlafzimmer": (1.0, -0.43),
+    "WC": (0.5, -0.93),
+    "Bad": (0.5, 1.07),
+    "Garage": (0.5, 0.07),
+    "Wohnzimmer": (0.5, -0.43)
+}
+
 def berechne_wassergehalt(temp_c, rel_hum):
     if temp_c == "" or rel_hum == "":
         return ""
@@ -64,7 +84,7 @@ datum_str = now.strftime("%d.%m.%Y")
 zeit_str = now.strftime("%H:%M:%S")
 
 # 4. Alle Geräte nacheinander abfragen
-for raum, device_id in devices.items():
+    for raum, device_id in devices.items():
     response = openapi.get(f"/v1.0/iot-03/devices/{device_id}/status")
     status = {item["code"]: item["value"] for item in response.get("result", [])}
 
@@ -80,6 +100,13 @@ for raum, device_id in devices.items():
     temp = temp_raw if temp_raw is not None else ""
     hum = hum_raw / 10.0 if hum_raw is not None and hum_raw > 100 else (hum_raw if hum_raw is not None else "")
 
+ # Kalibrierungs-Offsets anwenden
+    temp_offset, hum_offset = OFFSETS.get(raum, (0.0, 0.0))
+    if temp != "":
+        temp = round(temp + temp_offset, 1)
+    if hum != "":
+        hum = round(hum + hum_offset, 1)
+    
     wassergehalt = berechne_wassergehalt(temp, hum)
 
     temp_str = str(temp).replace(".", ",")
