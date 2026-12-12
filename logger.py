@@ -84,7 +84,7 @@ datum_str = now.strftime("%d.%m.%Y")
 zeit_str = now.strftime("%H:%M:%S")
 
 # 4. Alle Geräte nacheinander abfragen
-    for raum, device_id in devices.items():
+for raum, device_id in devices.items():
     response = openapi.get(f"/v1.0/iot-03/devices/{device_id}/status")
     status = {item["code"]: item["value"] for item in response.get("result", [])}
 
@@ -101,7 +101,7 @@ zeit_str = now.strftime("%H:%M:%S")
     hum = hum_raw / 10.0 if hum_raw is not None and hum_raw > 100 else (hum_raw if hum_raw is not None else "")
 
  # Kalibrierungs-Offsets anwenden
-    temp_offset, hum_offset = OFFSETS.get(raum, (0.0, 0.0))
+    temp_offset, hum_offset = OFFSETS.get(raum.strip(), (0.0, 0.0))
     if temp != "":
         temp = round(temp + temp_offset, 1)
     if hum != "":
